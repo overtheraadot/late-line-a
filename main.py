@@ -1,29 +1,45 @@
-"""Late Line, Big Laugh — make.fun entry (competition
-u-adzinsyariif-late-line-big-laugh-5cda898d).
+#!/usr/bin/env python3
+"""Late Line, Big Laugh — make.fun entry (account A / overtheraa).
 
-The line: a deadpan excuse for being late to work. The bed takes the
-speaker hostage and only lets go after a ransom of five more minutes —
-a fresh twist on the classic "couldn't get out of bed" excuse, delivered
-straight-faced, as if it were a perfectly reasonable thing to tell a boss.
+Writes one funny excuse for being late to work to ``entry.txt``
+inside MAKEFUN_OUTPUT_DIR (default /output).
 
-Writes exactly one line (1-140 chars) to /output/entry.txt.
+The line: the GPS rerouted the speaker through 2019 and they had to
+argue their way back to this decade. A straight-faced, believable
+excuse shape with an absurd, fresh twist — no alarm, no traffic, no dog.
 """
 
-LINE = "Sorry I\u2019m late \u2014 my bed took me hostage this morning and only released me after a ransom of five more minutes."
+import os
 
+# The entry: exactly one line, 95 characters (gate: 1-140).
+LINE = (
+    "Sorry I'm late \u2014 my GPS rerouted me through 2019 and I had to "
+    "argue my way back to this decade."
+)
 
-def check() -> None:
-    """Assert the line meets the competition gate."""
-    assert isinstance(LINE, str)
-    assert 1 <= len(LINE) <= 140, f"line is {len(LINE)} chars, must be 1-140"
-    assert LINE.strip(), "line must not be only whitespace"
-    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
+MAX_CHARS = 140
 
 
 def main() -> None:
-    check()
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    line = LINE.strip()
+
+    # Verify the gate before writing anything.
+    if not line:
+        raise ValueError("entry line is empty")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry line must be a single line")
+    if len(line) > MAX_CHARS:
+        raise ValueError(
+            f"entry line is {len(line)} chars, over the {MAX_CHARS} limit"
+        )
+
+    out_dir = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(line)
+
+    print(f"Wrote {path}: {len(line)} characters")
 
 
 if __name__ == "__main__":
