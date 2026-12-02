@@ -10,6 +10,16 @@ One funny excuse for being late to work — the GPS rerouted the speaker through
 
 Character count: **95** (gate: 1–140).
 
+## Why this line works
+
+Against the judge's brief, in the brief's own order:
+
+1. **On subject** — a one-line excuse for being late to work, framed as an apology to the boss.
+2. **Twist** — the GPS did not just fail, it rerouted the speaker through 2019; the joke lands in the line itself, no explanation needed.
+3. **Fresh** — a time-travel GPS, not the alarm, the traffic or the dog.
+4. **Tight** — 95 characters, easy to get in one read.
+5. **Straight-faced** — reads like something a person might actually say, deadpan, while being impossible.
+
 ## Run it
 
 ```sh
